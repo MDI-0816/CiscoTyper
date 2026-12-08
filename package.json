@@ -1,0 +1,73 @@
+{
+  "name": "cisco-typer",
+  "productName": "CiscoTyper",
+  "version": "1.2.0",
+  "description": "Juego de mecanografía con comandos de Cisco Packet Tracer",
+  "main": "dist-electron/main.js",
+  "author": "Rohit Yujra",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k -n vite,electron \"vite\" \"wait-on tcp:5173 && npm run build:electron && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "web": "vite",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "tsc --noEmit -p tsconfig.json && vite build && npm run build:electron",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder",
+    "package:mac": "npm run build && electron-packager . CiscoTyper --platform=darwin --arch=arm64,x64 --out=out --overwrite --app-bundle-id=pe.ucsm.ciscotyper --icon=build/icon.icns --asar --prune --ignore='^/(?!(dist|dist-electron|build|package\\.json)(/|$))' --ignore='^/build/(?!icon\\.png$)'",
+    "package:win": "npm run build && electron-packager . CiscoTyper --platform=win32 --arch=x64 --out=out --overwrite --asar --prune --ignore='^/(?!(dist|dist-electron|build|package\\.json)(/|$))' --ignore='^/build/(?!icon\\.png$)' && node scripts/set-win-icon.mjs out/CiscoTyper-win32-x64/CiscoTyper.exe build/icon.ico && electron-builder --win portable --x64 --prepackaged out/CiscoTyper-win32-x64",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "pe-library": "^1.0.1",
+    "resedit": "^2.0.3",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.9",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "pe.ucsm.ciscotyper",
+    "productName": "CiscoTyper",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.icns"
+    },
+    "portable": {
+      "artifactName": "CiscoTyper-Windows.exe"
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MDI-0816/CiscoPacketTracerTyper.git"
+  }
+}

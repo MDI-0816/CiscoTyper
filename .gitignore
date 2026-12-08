@@ -1,0 +1,29 @@
+# dependencias
+node_modules/
+
+# compilados y ejecutables (se generan con npm run build / package:*)
+dist/
+dist-electron/
+out/
+release/
+*.dmg
+*.exe
+*.zip
+*.app/
+
+# pruebas
+coverage/
+
+# sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# configuración local de Claude Code
+.claude/
+
+# variables de entorno
+.env
+.env.*
