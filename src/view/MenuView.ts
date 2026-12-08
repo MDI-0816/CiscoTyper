@@ -5,6 +5,10 @@ import { LEVELS, type LevelFilter } from '../model/content/types';
 import { clear, h } from './dom';
 import { WheelView } from './WheelView';
 
+
+/** Avión de papel del logo (constante propia, no datos del usuario). */
+const PLANE = '<svg viewBox="200 210 630 620"><g fill="none" stroke="currentColor" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"><path d="M800 236 L226 492 L428 598 Z"/><path d="M800 236 L428 598 L462 806 L536 676 Z"/><path d="M800 236 L536 676 L700 772 Z"/></g></svg>';
+
 export interface StartRequest {
   device: Device;
   categories: string[];
@@ -114,7 +118,7 @@ export class MenuView {
 
   private emptyDetail(): HTMLElement {
     return h('section', { class: 'detail empty' },
-      h('div', { class: 'empty-art' }, '✈'),
+      h('div', { class: 'empty-art', 'aria-hidden': 'true', html: PLANE }),
       h('p', {}, 'Elige un dispositivo de Packet Tracer para practicar sus comandos.'),
       h('p', { class: 'sub' }, `${ContentRepository.totalLines} comandos y pasos de configuración en ${DEVICES.length} dispositivos.`));
   }
@@ -226,7 +230,7 @@ export class MenuView {
         h('h2', {}, d.name),
         h('span', { class: `badge b-${d.interaction}` }, BADGE[d.interaction])),
       h('div', { class: 'sub' }, `${d.family} · ${lines} líneas de práctica`),
-      d.version ? h('div', { class: 'warn' }, `⚠ Disponible ${d.version}`) : null,
+      d.version ? h('div', { class: 'warn' }, `Disponible ${d.version}`) : null,
       h('div', { class: 'section-title' }, 'particularidades en packet tracer'),
       h('ul', { class: 'quirks' }, ...d.quirks.map(q => h('li', {}, q))),
       h('div', { class: 'section-title' }, 'nivel de configuración'),

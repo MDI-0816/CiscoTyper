@@ -2,6 +2,12 @@ import type { TestResult } from '../model/game/TypingSession';
 import { clear, h } from './dom';
 import { dayStreak } from '../services/backup';
 
+/** Llama dibujada (constante propia). Prendida con racha, apagada sin ella. */
+const FLAME = '<svg viewBox="0 0 32 40" aria-hidden="true">'
+  + '<path class="flame-outer" d="M16 2 C18 10 27 14 27 25 A11 11 0 0 1 5 25 C5 18 10 15 11 9 C13 13 14 15 16 16 C17 11 16 6 16 2 Z"/>'
+  + '<path class="flame-inner" d="M16 18 C17 22 22 24 22 29 A6 6 0 0 1 10 29 C10 26 12 24 13 21 C14 23 15 24 16 24 C16.5 22 16.5 20 16 18 Z"/>'
+  + '</svg>';
+
 export class HistoryView {
   constructor(host: HTMLElement, history: TestResult[], onClear: () => void) {
     clear(host);
@@ -20,7 +26,10 @@ export class HistoryView {
     const card = (label: string, value: string) => h('div', { class: 'stat' }, h('div', { class: 'stat-label' }, label), h('div', { class: 'stat-value big-num' }, value));
 
     host.append(h('div', { class: 'history' },
-      h('div', { class: 'stats-row' }, card('pruebas', String(total)), card('wpm promedio', String(avg)), card('mejor wpm', String(best)), card('minutos tipeando', String(time)), card('racha de días', streak ? `🔥 ${streak}` : '0'), card('días practicados', String(days))),
+      h('div', { class: 'stats-row' }, card('pruebas', String(total)), card('wpm promedio', String(avg)), card('mejor wpm', String(best)), card('minutos tipeando', String(time)), h('div', { class: 'stat' }, h('div', { class: 'stat-label' }, 'racha de días'),
+        h('div', { class: 'stat-value big-num streak-value' },
+          h('span', { class: `flame ${streak ? 'on' : 'off'}`, title: streak ? 'racha encendida' : 'racha apagada: juega hoy para prenderla', html: FLAME }),
+          String(streak))), card('días practicados', String(days))),
       h('p', { class: 'sub streak' }, streak >= 2 ? `¡Llevas ${streak} días seguidos practicando! Sigue así.` : total ? 'Practica un poco cada día para mantener tu racha.' : ''),
       h('div', { class: 'section-title' }, 'récords personales'),
       bests.size ? h('table', { class: 'table' },

@@ -82,7 +82,7 @@ export class CommandsView {
           h('button', { class: 'opt on', disabled: !s.targets.length || !cmds.length, onclick: () => this.onPractice(s) }, '▶ practicar'),
           h('button', { class: 'opt', onclick: () => this.open(s) }, '✎ editar'),
           h('button', { class: 'opt', onclick: () => this.commit([...this.sets, { ...s, id: newSetId(), title: `${s.title} (copia)` }], '✓ bloque duplicado') }, '⧉ duplicar'),
-          h('button', { class: 'opt danger', style: 'margin-top:0', onclick: () => this.remove(s) }, '🗑'))),
+          h('button', { class: 'opt danger', style: 'margin-top:0', onclick: () => this.remove(s), 'aria-label': 'eliminar bloque', title: 'eliminar bloque' }, '✕'))),
       h('div', { class: 'chips' }, ...s.targets.map(t => h('span', { class: 'chip on' }, TARGETS.find(x => x.id === t)?.name ?? t))),
       h('pre', { class: 'cmd-pre' }, cmds.slice(0, 6).map(l => l.split(' // ')[0]).join('\n') + (cmds.length > 6 ? `\n… (+${cmds.length - 6})` : '')));
   }

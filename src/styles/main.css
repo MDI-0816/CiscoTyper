@@ -263,6 +263,13 @@ kbd {
   color: var(--main);
   margin-bottom: 10px;
 }
+.empty-art svg {
+  width: 64px;
+  height: 64px;
+}
+body.rainbow .empty-art svg g {
+  stroke: url(#rainbow-stroke);
+}
 .detail-head {
   display: flex;
   align-items: center;
@@ -1051,7 +1058,7 @@ body.rainbow .foot {
   border-bottom: 1.5px solid #111;
 }
 [data-theme='macretro'] .term::before {
-  content: '🌈 Terminal';
+  content: 'Terminal';
 }
 [data-theme='macretro'] .nav-item.active,
 [data-theme='platino'] .nav-item.active {
@@ -1280,7 +1287,7 @@ body.rainbow .foot {
   font-weight: 700;
 }
 .block-title.problem::before {
-  content: '🔧 ';
+  content: '[!] ';
 }
 
 /* ───────── mis comandos ───────── */
@@ -1514,4 +1521,54 @@ body.rainbow .foot {
 }
 label.opt {
   cursor: pointer;
+}
+
+/* ── fueguito de la racha ── */
+.streak-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.flame {
+  display: inline-block;
+  width: 0.8em;
+  height: 1em;
+  transform-origin: 50% 100%;
+}
+.flame svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.flame.on .flame-outer {
+  fill: #ff7a1a;
+}
+.flame.on .flame-inner {
+  fill: #ffd23f;
+  transform-origin: 50% 100%;
+  animation: flame-inner 0.6s ease-in-out infinite alternate;
+}
+.flame.on {
+  animation: flame-flicker 0.9s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 6px rgba(255, 140, 30, 0.55));
+}
+.flame.off {
+  opacity: 0.45;
+}
+.flame.off .flame-outer {
+  fill: none;
+  stroke: var(--sub);
+  stroke-width: 2;
+}
+.flame.off .flame-inner {
+  display: none;
+}
+@keyframes flame-flicker {
+  0% { transform: scale(1, 1) rotate(-2deg); }
+  50% { transform: scale(0.96, 1.06) rotate(1.5deg); }
+  100% { transform: scale(1.03, 0.97) rotate(-1deg); }
+}
+@keyframes flame-inner {
+  from { transform: scale(1, 0.9); opacity: 0.85; }
+  to { transform: scale(0.92, 1.1); opacity: 1; }
 }

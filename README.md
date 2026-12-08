@@ -25,7 +25,7 @@ App de escritorio para **macOS** (Apple Silicon e Intel) y **Windows**. También
   - Gráfica por segundo.
 - **Historial** con récords, racha de días y exportación a **CSV**.
 - **Personalización**:
-  - 22 temas, entre ellos Packet Tracer, mac retro 🌈, escritorio 95, CRT ámbar y dos de alto contraste.
+  - 22 temas, entre ellos Packet Tracer, mac retro, escritorio 95, CRT ámbar y dos de alto contraste.
   - Editor de temas propios.
   - Fuentes, escala, cursor, efectos de fondo y animaciones.
 - **Sonidos** sintetizados al teclear, en la rueda de dispositivos y al hacer scroll, con límites de volumen y de frecuencia.
@@ -111,7 +111,7 @@ Todo se guarda solo en tu equipo y la app bloquea cualquier conexión a internet
 
 Puedes agregarlos de dos formas:
 
-- **Desde la app**: usa **✎ mis comandos**.
+- **Desde la app**: usa **mis comandos**.
 - **En el código**: edita `src/model/content/*.ts`.
   - Cada bloque empieza en modo privilegiado (`#`) y termina en `#`, con `end` o con un `show`.
   - Usa variables como `{LAN}`, `{SER}`, `{ACC}`, `{UP}`, `{RANGE}`, `{TRUNKENC}` y `{LICCMD}`.

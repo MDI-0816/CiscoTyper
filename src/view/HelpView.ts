@@ -57,7 +57,7 @@ export class HelpView {
           'En Ajustes → privacidad y datos puedes exportar o importar un respaldo, exportar el historial a CSV o borrarlo todo.')),
 
       h('div', { class: 'help-actions' },
-        h('button', { class: 'opt on', onclick: onStart }, '⌨ empezar a practicar'),
+        h('button', { class: 'opt on', onclick: onStart }, 'empezar a practicar'),
         h('button', { class: 'opt', onclick: onWelcome }, 'ver la bienvenida otra vez'))));
   }
 }

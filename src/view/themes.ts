@@ -94,7 +94,7 @@ export const PRESETS: ThemePreset[] = [
   { id: 'solar', name: 'solar claro', group: 'claro', colors: c('#fdf6e3', '#268bd2', '#cb4b16', '#93a1a1', '#eee8d5', '#586e75', '#dc322f', '#f2a7a4', '#859900') },
   // ── retro ──
   {
-    id: 'macretro', name: 'mac retro 🌈', group: 'retro', rainbow: true,
+    id: 'macretro', name: 'mac retro', group: 'retro', rainbow: true,
     colors: c('#f4f1ea', '#009ddc', '#e03a3e', '#8c877c', '#ffffff', '#2b2b2b', '#e03a3e', '#f3b2b3', '#61bb46', '#ffffff', '#1a1a1a', '#963d97'),
     termFont: "Monaco, Menlo, 'Courier New', monospace",
     uiFont: "'Chicago', 'Charcoal', Geneva, 'Helvetica Neue', -apple-system, sans-serif"

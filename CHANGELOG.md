@@ -13,14 +13,15 @@
   - respeto de `prefers-reduced-motion`.
 - Respaldo completo: guardar como `.json` e importar en otra computadora, con validación.
 - Exportar el historial a CSV, apto para Excel, sin inyección de fórmulas.
-- Racha de días y días practicados en el historial.
+- Racha de días (con un fueguito animado, prendido o apagado) y días practicados en el historial.
+- Sin emojis en la interfaz.
 - En macOS funcionan ⌘C, ⌘V y ⌘Z en los cuadros de texto.
 - Pruebas automáticas (vitest) e integración continua en GitHub Actions.
 - Documentación: `docs/CALIDAD-ISO25010.md`, `docs/ARQUITECTURA.md` y `SECURITY.md`.
 
 ## 1.1.x
 - Personalización:
-  - 20 temas, entre ellos mac retro 🌈, escritorio 95 y CRT;
+  - 20 temas, entre ellos mac retro, escritorio 95 y CRT;
   - editor de temas;
   - fuentes, escala, cursor y efectos.
 - Niveles básica, compleja y problemas específicos en los 50 dispositivos.

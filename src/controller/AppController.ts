@@ -121,8 +121,8 @@ export class AppController {
       const key = NAV_ROUTES.indexOf(r) + 1;
       return h('button', { class: `nav-item ${active ? 'active' : ''}`, 'aria-current': active ? 'page' : undefined, title: `${name} (${mod}${key})`, 'aria-label': name, onclick: () => this.leaveTo(r) }, label);
     };
-    this.nav.append(item('menu', '⌨ jugar', 'jugar'), item('history', '♛ historial', 'historial'), item('commands', '✎ mis comandos', 'mis comandos'), item('settings', '⚙ ajustes', 'ajustes'), item('help', '? ayuda', 'ayuda'));
-    if (window.api) this.nav.append(h('button', { class: 'nav-item', title: 'cerrar la aplicación', 'aria-label': 'salir', onclick: () => { if (!(this.route === 'test' && this.game?.inProgress) || confirm('¿Salir de CiscoTyper? La partida en curso se perderá.')) window.api?.quit(); } }, '⏻ salir'));
+    this.nav.append(item('menu', 'jugar', 'jugar'), item('history', 'historial', 'historial'), item('commands', 'mis comandos', 'mis comandos'), item('settings', 'ajustes', 'ajustes'), item('help', 'ayuda', 'ayuda'));
+    if (window.api) this.nav.append(h('button', { class: 'nav-item', title: 'cerrar la aplicación', 'aria-label': 'salir', onclick: () => { if (!(this.route === 'test' && this.game?.inProgress) || confirm('¿Salir de CiscoTyper? La partida en curso se perderá.')) window.api?.quit(); } }, 'salir'));
   }
 
   /** Navega a una pantalla; si algo falla al dibujarla, vuelve al menú en vez de quedar en blanco. */

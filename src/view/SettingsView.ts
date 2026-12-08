@@ -101,7 +101,7 @@ export class SettingsView {
           h('button', { class: 'opt', onclick: () => this.openEditor(current, isCustom) }, isCustom ? '✎ editar este tema' : '✎ crear tema a partir de este'),
           h('button', { class: 'opt', onclick: () => { this.importing = !this.importing; this.render(); } }, '⇩ importar código'),
           h('button', { class: 'opt', onclick: () => this.copyCode(current) }, '⧉ copiar código del tema'),
-          h('button', { class: 'opt', onclick: () => this.randomize() }, '🎲 tema al azar'),
+          h('button', { class: 'opt', onclick: () => this.randomize() }, 'tema al azar'),
           this.message ? h('span', { class: 'sub small' }, this.message) : null),
         this.importing ? this.importBox() : null,
         this.draft ? this.editor() : null,
@@ -118,7 +118,7 @@ export class SettingsView {
         row('cursor', 'Forma del cursor al escribir y en la terminal.',
           opts([{ v: 'bar' as const, label: '| barra' }, { v: 'block' as const, label: '█ bloque' }, { v: 'underline' as const, label: '_ subrayado' }], s.caret, v => this.set({ caret: v }))),
         row('parpadeo del cursor', 'Si el cursor parpadea o queda fijo.', yesNo(s.caretBlink, v => this.set({ caretBlink: v }))),
-        row('acentos arcoíris 🌈', 'Franjas de colores en la barra superior, logo, botón de empezar, terminal y resultados.',
+        row('acentos arcoíris', 'Franjas de colores en la barra superior, logo, botón de empezar, terminal y resultados.',
           opts([{ v: 'theme' as const, label: 'según el tema' }, { v: 'on' as const, label: 'siempre' }, { v: 'off' as const, label: 'nunca' }], s.rainbow, v => this.set({ rainbow: v }))),
         row('efecto de fondo', 'Decoración sobre el fondo de la ventana.',
           opts([
@@ -165,7 +165,7 @@ export class SettingsView {
     return h('div', {},
       h('div', { class: 'section-title' }, 'privacidad y datos'),
       h('div', { class: 'privacy-box' },
-        h('div', { class: 'setting-title' }, '🔒 tus datos no salen de esta computadora'),
+        h('div', { class: 'setting-title' }, 'tus datos no salen de esta computadora'),
         h('ul', { class: 'quirks' },
           h('li', {}, `Se guardan solo aquí: ${where} (ajustes, historial y mis comandos).`),
           h('li', {}, desktop ? 'La app bloquea cualquier conexión a internet: no hay cuentas, anuncios, estadísticas ni telemetría.' : 'La versión web no envía nada a ningún servidor; todo queda en este navegador.'),
@@ -202,7 +202,7 @@ export class SettingsView {
           await d.clearHistory();
           this.message = '✓ historial borrado';
           this.render();
-        } }, '🗑 borrar historial')) : null,
+        } }, 'borrar historial')) : null,
       d ? row('borrar todos mis datos', 'Ajustes, temas propios, historial, mis comandos, copias de respaldo y registro de errores. La app queda como recién instalada.',
         h('button', { class: 'opt danger', style: 'margin-top:0', onclick: async () => {
           if (!confirm('¿Borrar TODOS tus datos de CiscoTyper (ajustes, temas, historial y mis comandos)? No se puede deshacer.')) return;
@@ -212,7 +212,7 @@ export class SettingsView {
             this.message = '✖ no se pudieron borrar todos los datos';
             this.render();
           }
-        } }, '🗑 borrar todo')) : null,
+        } }, 'borrar todo')) : null,
       this.message ? h('p', { class: 'sub small' }, this.message) : null);
   }
 
@@ -298,7 +298,7 @@ export class SettingsView {
       h('div', { class: 'editor-row' },
         h('span', { class: 'setting-title' }, d.editing ? 'editar tema' : 'nuevo tema'),
         nameInput,
-        h('button', { class: `opt ${d.rainbow ? 'on' : ''}`, onclick: () => { d.rainbow = !d.rainbow; this.preview(); this.render(); } }, '🌈 arcoíris')),
+        h('button', { class: `opt ${d.rainbow ? 'on' : ''}`, onclick: () => { d.rainbow = !d.rainbow; this.preview(); this.render(); } }, 'arcoíris')),
       h('div', { class: 'sub small' }, 'Los cambios se ven en vivo en toda la app. Base rápida:'),
       h('div', { class: 'editor-row', style: 'margin-top:6px' },
         ...allThemes(this.settings).slice(0, 40).map(t => h('button', {
@@ -313,7 +313,7 @@ export class SettingsView {
         h('button', { class: `opt ${d.editing ? '' : 'on'}`, onclick: () => save(true) }, '＋ guardar como tema nuevo'),
         h('button', { class: 'opt', onclick: () => this.copyCode({ name: d.name, colors: d.colors, rainbow: d.rainbow }) }, '⧉ copiar código'),
         h('button', { class: 'opt', onclick: () => { this.draft = null; applyAppearance(this.settings); this.render(); } }, '✕ descartar'),
-        d.editing ? h('button', { class: 'opt danger', style: 'margin-top:0', onclick: () => this.remove(d.editing as string) }, '🗑 eliminar tema') : null));
+        d.editing ? h('button', { class: 'opt danger', style: 'margin-top:0', onclick: () => this.remove(d.editing as string) }, 'eliminar tema') : null));
   }
 
   private importBox(): HTMLElement {
@@ -351,7 +351,7 @@ export class SettingsView {
     const list = allThemes(this.settings).filter(t => t.id !== this.settings.theme);
     const pick = list[Math.floor(Math.random() * list.length)];
     this.draft = null;
-    this.message = `🎲 ${pick.name}`;
+    this.message = `tema: ${pick.name}`;
     this.set({ theme: pick.id });
   }
 
