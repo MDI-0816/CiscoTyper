@@ -121,5 +121,5 @@ Puedes agregarlos de dos formas:
 
 ## Licencia
 
-[MIT](LICENSE) © Rohit Yujra
+[MIT](LICENSE)
 # CiscoTyper
