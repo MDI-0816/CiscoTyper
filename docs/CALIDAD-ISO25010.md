@@ -85,7 +85,7 @@ Toda la memoria y el disco tienen un tope:
 | Terminal | 400 líneas de scrollback | `TerminalView.ts` |
 | Archivos de datos | 5 MB por archivo | `electron/main.ts` |
 | Registro de errores | 200 KB (se rota) | `electron/main.ts` |
-| Audio | máx. 10 voces; el contexto de audio no se crea si el sonido está apagado y se suspende con la ventana oculta | `SoundService.ts` |
+| Audio | máx. 10 voces; el contexto de audio no se crea si el sonido está apagado ni antes de la primera interacción del usuario y se suspende con la ventana oculta | `SoundService.ts` |
 
 - No hay archivos de sonido: todo se sintetiza con Web Audio.
 - Los ejecutables solo incluyen `dist/`, `dist-electron/`, el ícono y `package.json` (asar + prune).

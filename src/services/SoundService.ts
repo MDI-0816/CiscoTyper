@@ -33,16 +33,32 @@ const MAX_VOICES = 10;
 /** Separación mínima entre dos sonidos del mismo tipo (ms). */
 const MIN_GAP: Record<SoundName, number> = { key: 12, space: 12, back: 12, enter: 40, error: 120, tick: 30, edge: 200, scroll: 45, finish: 500 };
 
+/** Acciones reales del usuario que habilitan el audio (clic, tecla, rueda del mouse, toque). */
+const ARM_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
+
 class SoundServiceImpl {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private noise: AudioBuffer | null = null;
   private failed = false;
+  /**
+   * El audio del sistema solo se abre después de que el usuario hace clic, pulsa una tecla o mueve la rueda.
+   * Así, al abrir la app no se toca ningún dispositivo de audio (en macOS, abrir audífonos
+   * Bluetooth o dispositivos virtuales con micrófono puede hacer que el sistema pregunte por el micrófono).
+   * CiscoTyper solo reproduce sonido: nunca usa el micrófono.
+   */
+  private armed = false;
   private voices = 0;
   private readonly last = new Map<SoundName, number>();
   private cfg: SoundSettings = { sound: true, volume: 40, soundPack: 'mecanico', uiSound: true, errorSound: true };
 
   constructor() {
+    const arm = (e: Event) => {
+      if (!e.isTrusted) return;
+      this.armed = true;
+      for (const t of ARM_EVENTS) window.removeEventListener(t, arm, true);
+    };
+    for (const t of ARM_EVENTS) window.addEventListener(t, arm, { capture: true, passive: true });
     document.addEventListener('visibilitychange', () => {
       if (!this.ctx) return;
       if (document.hidden) void this.ctx.suspend().catch(() => undefined);
@@ -107,7 +123,7 @@ class SoundServiceImpl {
   /** Reproduce un sonido. Nunca lanza errores. */
   play(name: SoundName): void {
     try {
-      if (!this.cfg.sound) return;
+      if (!this.cfg.sound || !this.armed) return;
       if ((name === 'tick' || name === 'edge' || name === 'scroll') && !this.cfg.uiSound) return;
       if (name === 'error' && !this.cfg.errorSound) return;
       const now = performance.now();

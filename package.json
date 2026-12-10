@@ -13,7 +13,7 @@
     "build": "tsc --noEmit -p tsconfig.json && vite build && npm run build:electron",
     "start": "npm run build && electron .",
     "dist": "npm run build && electron-builder",
-    "package:mac": "npm run build && electron-packager . CiscoTyper --platform=darwin --arch=arm64,x64 --out=out --overwrite --app-bundle-id=pe.ucsm.ciscotyper --icon=build/icon.icns --asar --prune --ignore='^/(?!(dist|dist-electron|build|package\\.json)(/|$))' --ignore='^/build/(?!icon\\.png$)'",
+    "package:mac": "npm run build && electron-packager . CiscoTyper --platform=darwin --arch=arm64,x64 --out=out --overwrite --app-bundle-id=pe.ucsm.ciscotyper --icon=build/icon.icns --extend-info=build/Info.extra.plist --asar --prune --ignore='^/(?!(dist|dist-electron|build|package\\.json)(/|$))' --ignore='^/build/(?!icon\\.png$)'",
     "package:win": "npm run build && electron-packager . CiscoTyper --platform=win32 --arch=x64 --out=out --overwrite --asar --prune --ignore='^/(?!(dist|dist-electron|build|package\\.json)(/|$))' --ignore='^/build/(?!icon\\.png$)' && node scripts/set-win-icon.mjs out/CiscoTyper-win32-x64/CiscoTyper.exe build/icon.ico && electron-builder --win portable --x64 --prepackaged out/CiscoTyper-win32-x64",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json",

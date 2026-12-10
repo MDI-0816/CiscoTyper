@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>CiscoTyper no usa el micrófono. macOS puede preguntar al reproducir los sonidos del teclado por ciertos audífonos o dispositivos de audio; puedes elegir "No permitir" y todo seguirá funcionando.</string>
+  <key>NSCameraUsageDescription</key>
+  <string>CiscoTyper no usa la cámara. Puedes elegir "No permitir".</string>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>CiscoTyper no usa Bluetooth. Puedes elegir "No permitir".</string>
+  <key>NSBluetoothPeripheralUsageDescription</key>
+  <string>CiscoTyper no usa Bluetooth. Puedes elegir "No permitir".</string>
+</dict>
+</plist>
